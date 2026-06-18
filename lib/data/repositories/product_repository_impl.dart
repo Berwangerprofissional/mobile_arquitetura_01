@@ -13,11 +13,10 @@ class ProductRepositoryImpl implements ProductRepository {
   @override
   Future<List<Product>> getProducts() async {
   
-    // Força a busca direta da API DummyJSON para testarmos
+    // Força a busca direta da API DummyJSON
     final List<ProductModel> remoteProducts = await remote.getProducts();
   
     // 2. Transforma cada ProductModel em um Product genérico usando o .map()
-    // Se o seu ProductModel já herda de Product, essa conversão resolve o problema do tipo estrito do Dart
     return remoteProducts.map((model) {
       return Product(
         id: model.id,
